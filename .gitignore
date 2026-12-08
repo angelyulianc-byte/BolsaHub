@@ -1,0 +1,11 @@
+# Nunca publicar secretos, respaldos ni archivos temporales.
+/app/credenciales.local.php
+/app/*.local.php
+!/app/credenciales.local.ejemplo.php
+/respaldos/
+*.dump
+*.sql.gz
+*.log
+*.zip
+/vendor/
+.env

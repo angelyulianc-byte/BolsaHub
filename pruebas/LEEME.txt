@@ -1,0 +1,1 @@
+prueba_rss.php: php pruebas\prueba_rss.php  (lector de noticias sin internet, incluye prueba contra XXE)

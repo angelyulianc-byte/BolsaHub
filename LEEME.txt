@@ -1,0 +1,50 @@
+BOLSAHUB - Foro de bolsa e inversion (PHP + PostgreSQL)
+=======================================================
+
+REQUISITOS (Windows)
+- PHP 8.2 o superior (por defecto se busca en C:\php85\php.exe, si no, usa "php" del PATH)
+- PostgreSQL 18 (o 14+) encendido
+- En C:\php85\php.ini quita el ; de estas lineas:
+    extension=pdo_pgsql
+    extension=mbstring
+    extension=openssl
+    extension=curl
+    extension=simplexml
+  (para que PHP descargue noticias y precios, a veces hace falta tambien
+   curl.cainfo = "C:\php85\extras\ssl\cacert.pem")
+
+PASOS
+1. Doble clic en instalar_windows.bat
+   - Pide servidor (Enter = 127.0.0.1), puerto (Enter = 5432), usuario postgres y su contrasena.
+   - Crea la base "bolsahub", el usuario "bolsahub_app" con clave aleatoria, las tablas y los permisos.
+   - Pregunta si quieres 6 cuentas y publicaciones de demostracion (s/n).
+   - Guarda la conexion en app\credenciales.local.php (no se comparte).
+2. Doble clic en iniciar_windows.bat y abre http://localhost:8000
+3. Crea tu cuenta en "Crear cuenta". Se guarda nombre, usuario, correo y contrasena cifrada en la tabla usuarios.
+
+OTROS ARCHIVOS
+- comprobar_windows.bat   revisa extensiones, base de datos e internet
+- respaldar_bd_windows.bat  copia de seguridad en la carpeta respaldos (ajusta la ruta de PostgreSQL si no es la 18)
+
+DESDE EL CELULAR (misma red wifi)
+Con iniciar_windows.bat abierto, escribe en el celular http://IP-DE-TU-PC:8000 (la IP sale con ipconfig).
+Si Windows pregunta por el firewall, permite el acceso en redes privadas.
+
+QUE INCLUYE
+- Pagina de inicio animada (ecosistema, demo, personalizacion, preguntas)
+- Registro e inicio de sesion con validacion, fuerza de clave y bloqueo por intentos
+- Inicio estilo X: publicar (500 caracteres, $CASHTAGS, #hashtags, @menciones, alcista/bajista), me gusta, responder, seguir
+- Noticias (Google Noticias RSS), Mercado (CoinGecko y Stooq), Explorar/buscar, Perfiles
+- Configuracion: tema claro/oscuro/automatico, color, tamano y tipo de letra, animaciones, vista compacta, editar perfil, cambiar clave
+
+SEGURIDAD
+Contrasenas con password_hash, proteccion CSRF, sesiones seguras, consultas preparadas, CSP estricta,
+usuario de base de datos con permisos minimos. Nunca subas app\credenciales.local.php a GitHub (ya esta en .gitignore).
+
+AVISO
+Proyecto academico. Las publicaciones son opiniones de usuarios y no son asesoria financiera.
+Noticias y precios requieren internet; sin conexion se muestra lo ultimo guardado.
+
+IDEAS PARA AGREGAR DESPUES
+Notificaciones, guardar publicaciones, listas de seguimiento de activos, alertas de precio, reportes y moderacion,
+panel de administrador, recuperar contrasena por correo, verificacion de correo, 2FA, instalar como app (PWA).
